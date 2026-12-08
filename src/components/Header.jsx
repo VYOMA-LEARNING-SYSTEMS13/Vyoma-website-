@@ -12,6 +12,9 @@ export default function Header({ currentPath, navigateTo }) {
     const dropdownRef = useRef(null);
     const triggerRef = useRef(null);
 
+    const normalizedPath = (currentPath || '/').replace(/\/$/, '') || '/';
+    const isHome = normalizedPath === '/';
+
     useEffect(() => {
         const handleScroll = () => {
             // 1. Sticky header scroll effect
@@ -22,12 +25,12 @@ export default function Header({ currentPath, navigateTo }) {
             }
 
             // 2. Active navigation link scroll highlighting (only highlight if on home page)
-            if (currentPath === '/our-story') {
+            if (!isHome) {
                 setActiveSection('');
                 return;
             }
 
-            const sections = ['home', 'vision', 'platform', 'why-schools', 'products', 'team', 'partners', 'faq', 'contact'];
+            const sections = ['home', 'vision', 'platform', 'why-schools', 'products', 'team', 'partners', 'achievements', 'faq', 'contact'];
             let current = 'home';
             const scrollPos = window.scrollY + 120; // 120px offset to accommodate header sizing
 
@@ -48,7 +51,7 @@ export default function Header({ currentPath, navigateTo }) {
         handleScroll();
 
         return () => window.removeEventListener('scroll', handleScroll);
-    }, [currentPath]);
+    }, [isHome]);
 
     // Handle outside clicks and keyboard navigation (Escape to close)
     useEffect(() => {
@@ -117,18 +120,12 @@ export default function Header({ currentPath, navigateTo }) {
     };
 
     const handleSectionClick = (e, sectionId) => {
-        if (currentPath === '/our-story') {
+        if (!isHome) {
             e.preventDefault();
+            e.stopPropagation();
             setMenuOpen(false);
             if (navigateTo) {
-                navigateTo('/');
-                // Wait for path transition to complete then scroll
-                setTimeout(() => {
-                    const el = document.getElementById(sectionId);
-                    if (el) {
-                        el.scrollIntoView({ behavior: 'smooth' });
-                    }
-                }, 150);
+                navigateTo(`/#${sectionId}`);
             } else {
                 window.location.href = `/#${sectionId}`;
             }
@@ -169,7 +166,7 @@ export default function Header({ currentPath, navigateTo }) {
                             aria-haspopup="true"
                             aria-expanded={dropdownOpen}
                             aria-controls="ecosystem-dropdown-menu"
-                            className={`dropdown-trigger ${['vision', 'platform', 'why-schools', 'products'].includes(activeSection) && currentPath !== '/our-story' ? 'active' : ''}`}
+                            className={`dropdown-trigger ${['vision', 'platform', 'why-schools', 'products'].includes(activeSection) && isHome ? 'active' : ''}`}
                             onClick={handleDropdownToggle}
                             onKeyDown={handleDropdownKeyDown}
                         >
@@ -184,7 +181,7 @@ export default function Header({ currentPath, navigateTo }) {
                             <a
                                 href="#vision"
                                 role="menuitem"
-                                className={`dropdown-item ${activeSection === 'vision' && currentPath !== '/our-story' ? 'active' : ''}`}
+                                className={`dropdown-item ${activeSection === 'vision' && isHome ? 'active' : ''}`}
                                 onClick={(e) => {
                                     setDropdownOpen(false);
                                     handleSectionClick(e, 'vision');
@@ -195,7 +192,7 @@ export default function Header({ currentPath, navigateTo }) {
                             <a
                                 href="#platform"
                                 role="menuitem"
-                                className={`dropdown-item ${activeSection === 'platform' && currentPath !== '/our-story' ? 'active' : ''}`}
+                                className={`dropdown-item ${activeSection === 'platform' && isHome ? 'active' : ''}`}
                                 onClick={(e) => {
                                     setDropdownOpen(false);
                                     handleSectionClick(e, 'platform');
@@ -206,7 +203,7 @@ export default function Header({ currentPath, navigateTo }) {
                             <a
                                 href="#why-schools"
                                 role="menuitem"
-                                className={`dropdown-item ${activeSection === 'why-schools' && currentPath !== '/our-story' ? 'active' : ''}`}
+                                className={`dropdown-item ${activeSection === 'why-schools' && isHome ? 'active' : ''}`}
                                 onClick={(e) => {
                                     setDropdownOpen(false);
                                     handleSectionClick(e, 'why-schools');
@@ -217,7 +214,7 @@ export default function Header({ currentPath, navigateTo }) {
                             <a
                                 href="#products"
                                 role="menuitem"
-                                className={`dropdown-item ${activeSection === 'products' && currentPath !== '/our-story' ? 'active' : ''}`}
+                                className={`dropdown-item ${activeSection === 'products' && isHome ? 'active' : ''}`}
                                 onClick={(e) => {
                                     setDropdownOpen(false);
                                     handleSectionClick(e, 'products');
@@ -231,7 +228,7 @@ export default function Header({ currentPath, navigateTo }) {
                     {/* Add Our Story page menu link */}
                     <a
                         href="/our-story"
-                        className={`nav-link ${currentPath === '/our-story' ? 'active' : ''}`}
+                        className={`nav-link ${normalizedPath === '/our-story' ? 'active' : ''}`}
                         onClick={(e) => {
                             e.preventDefault();
                             setMenuOpen(false);
@@ -242,9 +239,16 @@ export default function Header({ currentPath, navigateTo }) {
                         Our Story
                     </a>
 
-                    <a href="#team" className={`nav-link ${activeSection === 'team' && currentPath !== '/our-story' ? 'active' : ''}`} onClick={(e) => handleSectionClick(e, 'team')}>Team</a>
-                    <a href="#partners" className={`nav-link ${activeSection === 'partners' && currentPath !== '/our-story' ? 'active' : ''}`} onClick={(e) => handleSectionClick(e, 'partners')}>Partners</a>
-                    <a href="#faq" className={`nav-link ${activeSection === 'faq' && currentPath !== '/our-story' ? 'active' : ''}`} onClick={(e) => handleSectionClick(e, 'faq')}>FAQ</a>
+                    <a href="#team" className={`nav-link ${activeSection === 'team' && isHome ? 'active' : ''}`} onClick={(e) => handleSectionClick(e, 'team')}>Team</a>
+                    <a href="#partners" className={`nav-link ${activeSection === 'partners' && isHome ? 'active' : ''}`} onClick={(e) => handleSectionClick(e, 'partners')}>Partners</a>
+                    <a
+                        href="#achievements"
+                        className={`nav-link ${(activeSection === 'achievements' && isHome) || normalizedPath === '/achievements' || normalizedPath.startsWith('/achievements/') ? 'active' : ''}`}
+                        onClick={(e) => handleSectionClick(e, 'achievements')}
+                    >
+                        Achievements
+                    </a>
+                    <a href="#faq" className={`nav-link ${activeSection === 'faq' && isHome ? 'active' : ''}`} onClick={(e) => handleSectionClick(e, 'faq')}>FAQ</a>
                 </nav>
 
                 <div className="header-actions">

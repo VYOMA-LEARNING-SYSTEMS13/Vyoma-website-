@@ -50,7 +50,7 @@ export default function Modals({ activeModal, onClose }) {
 
     return (
         <>
-            {/* 1. NOVA MODAL */}
+            {/* 1. CURIO JR. MODAL */}
             {activeModal === 'nova' && (
                 <div className="product-modal-overlay active" onClick={handleOverlayClick}>
                     <div className="product-modal-container">
@@ -72,8 +72,8 @@ export default function Modals({ activeModal, onClose }) {
                             </div>
                             <div className="product-modal-title-area">
                                 <div className="product-modal-title-row">
-                                    <h2>NOVA</h2>
-                                    <a href="https://nova-ai-learning.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                    <h2>Curio Jr.</h2>
+                                    <a href="https://curiojunior.com/" target="_blank" rel="noopener noreferrer"
                                         className="btn btn-visit-platform">
                                         <span>Visit Platform</span>
                                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
@@ -90,7 +90,7 @@ export default function Modals({ activeModal, onClose }) {
                         <div className="product-modal-body">
                             <div className="product-modal-intro purple">
                                 <h4>Quick Introduction</h4>
-                                <p>Nova is a foundational learning platform designed exclusively for Class 9 and 10 students. It combines
+                                <p>Curio Jr. is a foundational learning platform designed exclusively for Class 9 and 10 students. It combines
                                     immersive 3D models, interactive quizzes, and deep performance analysis to make complex concepts simple,
                                     engaging, and future-ready.</p>
                             </div>
@@ -104,7 +104,7 @@ export default function Modals({ activeModal, onClose }) {
                                             <circle cx="12" cy="12" r="6"></circle>
                                             <circle cx="12" cy="12" r="2"></circle>
                                         </svg>
-                                        <h3>Why Nova?</h3>
+                                        <h3>Why Curio Jr.?</h3>
                                     </div>
                                     <ul className="product-modal-features-list">
                                         <li>
@@ -148,7 +148,7 @@ export default function Modals({ activeModal, onClose }) {
                                             <span className="bullet-dot purple"></span>
                                             <div>
                                                 <strong>Teachers:</strong>
-                                                <span>Use Nova as a teaching aid to explain complex concepts visually.</span>
+                                                <span>Use Curio Jr. as a teaching aid to explain complex concepts visually.</span>
                                             </div>
                                         </li>
                                         <li>

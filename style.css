@@ -396,6 +396,18 @@ section {
   width: 100%;
 }
 
+@media (min-width: 769px) and (max-width: 1100px) {
+  .nav-menu {
+    gap: 18px;
+  }
+
+  .nav-link,
+  .dropdown-trigger {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+}
+
 /* Nav Dropdown styles */
 .nav-dropdown {
   position: relative;

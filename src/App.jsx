@@ -9,11 +9,13 @@ import Products from './components/Products.jsx';
 import Experience from './components/Experience.jsx';
 import Team from './components/Team.jsx';
 import Partners from './components/Partners.jsx';
+import AchievementsSection from './components/AchievementsSection.jsx';
 import FAQ from './components/FAQ.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import Modals from './components/Modals.jsx';
 import OurStory from './components/OurStory.jsx';
+import Achievements from './components/Achievements.jsx';
 
 import { motion } from 'framer-motion';
 
@@ -71,7 +73,7 @@ export default function App() {
         }
     };
 
-    // Global listener to redirect hash link clicks (like #vision) from /our-story to the home page anchors
+    // Global listener to redirect hash link clicks (like #vision) from standalone routes (/our-story, /achievements) to the home page anchors
     useEffect(() => {
         const handleGlobalHashClick = (e) => {
             const anchor = e.target.closest('a');
@@ -79,7 +81,7 @@ export default function App() {
             const href = anchor.getAttribute('href');
             if (href && href.startsWith('#')) {
                 const normalizedPath = currentPath.replace(/\/$/, '') || '/';
-                if (normalizedPath === '/our-story') {
+                if (normalizedPath !== '/') {
                     e.preventDefault();
                     const targetId = href.substring(1);
                     navigateTo('/#' + targetId);
@@ -90,10 +92,10 @@ export default function App() {
         return () => document.removeEventListener('click', handleGlobalHashClick);
     }, [currentPath]);
 
-    // Handle auto-scroll to hash when landing on home page from another route
+    // Handle auto-scroll to hash when landing on home page or /achievements sub-anchors
     useEffect(() => {
         const normalizedPath = currentPath.replace(/\/$/, '') || '/';
-        if (normalizedPath === '/') {
+        if (normalizedPath === '/' || normalizedPath === '/achievements' || normalizedPath.startsWith('/achievements/')) {
             const hash = window.location.hash;
             if (hash) {
                 const targetId = hash.substring(1);
@@ -123,6 +125,7 @@ export default function App() {
 
     const normalizedPath = currentPath.replace(/\/$/, '') || '/';
     const isOurStory = normalizedPath === '/our-story';
+    const isAchievements = normalizedPath === '/achievements' || normalizedPath.startsWith('/achievements/');
 
     return (
         <>
@@ -131,6 +134,8 @@ export default function App() {
             <main>
                 {isOurStory ? (
                     <OurStory />
+                ) : isAchievements ? (
+                    <Achievements navigateTo={navigateTo} />
                 ) : (
                     <>
                         <ScrollAnimatedSection>
@@ -156,6 +161,9 @@ export default function App() {
                         </ScrollAnimatedSection>
                         <ScrollAnimatedSection>
                             <Partners />
+                        </ScrollAnimatedSection>
+                        <ScrollAnimatedSection>
+                            <AchievementsSection navigateTo={navigateTo} />
                         </ScrollAnimatedSection>
                         <ScrollAnimatedSection>
                             <FAQ />

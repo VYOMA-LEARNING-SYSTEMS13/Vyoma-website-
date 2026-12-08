@@ -130,6 +130,9 @@ export default function Footer({ navigateTo }) {
                             <a href="/our-story" onClick={(e) => { e.preventDefault(); navigateTo('/our-story'); }}>Our Story</a>
                         </li>
                         <li>
+                            <a href="/achievements" onClick={(e) => { e.preventDefault(); navigateTo('/achievements'); }}>Achievements</a>
+                        </li>
+                        <li>
                             <a href="#contact">Contact</a>
                         </li>
                     </ul>
