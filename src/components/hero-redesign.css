@@ -504,6 +504,34 @@ main > div:first-child {
   user-select: none;
 }
 
+/* Backed By Strip */
+.hero-backed-by {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.hero-backed-label {
+  font-family: var(--font-body, 'Inter', -apple-system, sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  line-height: 1;
+}
+
+.hero-backed-logo {
+  height: 24px;
+  width: auto;
+  max-width: 210px;
+  object-fit: contain;
+  display: block;
+}
+
 /* ── Video Modal ─────────────────────────────────────────────────── */
 .video-modal-overlay {
   position: fixed;
@@ -981,6 +1009,20 @@ main > div:first-child {
     font-size: 0.55rem;
     flex-shrink: 0;
     margin: 0;
+  }
+
+  .hero-backed-by {
+    margin-top: 14px;
+    gap: 7px;
+  }
+
+  .hero-backed-label {
+    font-size: 0.65rem;
+  }
+
+  .hero-backed-logo {
+    height: 18px;
+    max-width: 160px;
   }
 
   .hero-particle-orb {

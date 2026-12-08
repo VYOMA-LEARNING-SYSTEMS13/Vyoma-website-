@@ -10,12 +10,12 @@ export default function Products({ onOpenModal }) {
             </div>
 
             <div className="container products-grid">
-                {/* Product 1: Nova */}
+                {/* Product 1: Curio Jr. */}
                 <div className="product-card card-nova">
                     <div className="product-info">
                         <div className="product-brand color-nova">
                             <Cpu className="product-icon" size={24} />
-                            <span>Nova</span>
+                            <span>Curio Jr.</span>
                         </div>
                         <p>AI-powered adaptive learning platform for schools, coaching centers and institutions.</p>
                         <button
@@ -23,12 +23,12 @@ export default function Products({ onOpenModal }) {
                             className="btn btn-primary-alt"
                             style={{ border: 'none', cursor: 'pointer' }}
                         >
-                            Explore Nova
+                            Explore Curio Jr.
                         </button>
                     </div>
                     <div className="product-mockup">
                         <div className="macbook-frame">
-                            <img src="/product-nova.png" alt="Nova dashboard interface" />
+                            <img src="/product-curio-jr.png" alt="Curio Jr. logo" />
                         </div>
                     </div>
                 </div>

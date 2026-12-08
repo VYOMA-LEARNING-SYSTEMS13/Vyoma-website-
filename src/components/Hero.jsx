@@ -332,6 +332,17 @@ export default function Hero({ introFinished }) {
               </React.Fragment>
             ))}
           </div>
+
+          {/* Backed By Strip */}
+          <div className="hero-backed-by">
+            <span className="hero-backed-label">BACKED BY</span>
+            <img
+              src="/backed-google-for-startups.webp"
+              alt="Google for Startups"
+              className="hero-backed-logo"
+              loading="eager"
+            />
+          </div>
         </div>
       </div>
 

@@ -109,6 +109,16 @@ export default function Footer({ navigateTo }) {
                         <li>
                             <a href="#products">Products</a>
                         </li>
+                        <li>
+                            <a
+                                href="https://careers.curioteach.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="footer-careers-link"
+                            >
+                                Careers
+                            </a>
+                        </li>
                     </ul>
                 </div>
 
@@ -118,6 +128,9 @@ export default function Footer({ navigateTo }) {
                     <ul>
                         <li>
                             <a href="/our-story" onClick={(e) => { e.preventDefault(); navigateTo('/our-story'); }}>Our Story</a>
+                        </li>
+                        <li>
+                            <a href="/achievements" onClick={(e) => { e.preventDefault(); navigateTo('/achievements'); }}>Achievements</a>
                         </li>
                         <li>
                             <a href="#contact">Contact</a>
