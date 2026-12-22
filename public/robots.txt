@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /api/
+Disallow: /model_preview.html
+Disallow: /viewport_test.html
+
+Sitemap: https://www.vyomalearn.com/sitemap.xml
